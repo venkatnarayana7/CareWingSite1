@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #eaeaea;
+    color: #1a1a2e;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+
+  .glass-nav {
+    background: rgba(234, 234, 234, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .pill-btn {
+    @apply px-6 py-2.5 rounded-full font-medium transition-all duration-300;
+  }
+
+  .pill-btn-primary {
+    @apply pill-btn bg-cw-primary text-white shadow-glow hover:bg-cw-primary-dark hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .pill-btn-outline {
+    @apply pill-btn bg-white/80 text-cw-text border border-white/95 hover:bg-white hover:shadow-soft;
+  }
+
+  .section-padding {
+    @apply px-6 sm:px-8 lg:px-16 xl:px-24;
+  }
+
+  .heading-xl {
+    @apply text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05];
+  }
+
+  .heading-lg {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-xl font-semibold;
+  }
+
+  .body-text {
+    @apply text-cw-muted leading-relaxed;
+  }
+
+  .stat-pill {
+    @apply absolute flex items-center gap-3 px-4 py-3 rounded-2xl text-white;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cw-primary to-cw-primary-dark;
+  }
+}
